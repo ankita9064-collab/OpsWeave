@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}OpsWeave AI | Settings{% endblock %}
+{% block content %}
+<div class="top-header"><div><h1 class="page-title">Platform Settings</h1><p class="page-subtitle">AIOps engine configuration, thresholds &amp; runtime status</p></div><div class="live-pill"><span class="status-dot"></span><span>Pure Python 3.14.2</span></div></div>
+<div class="card"><div class="section-title">Active Configuration</div><table class="data-table"><thead><tr><th>Parameter</th><th>Value</th><th>Status</th></tr></thead><tbody><tr><td>Data Processor</td><td class="mono">Pure Python (no pandas/numpy)</td><td><span class="badge badge-resolved">Safe</span></td></tr><tr><td>Tracked Incidents</td><td class="mono">{{ summary.total_incidents }}</td><td><span class="badge badge-medium">Synced</span></td></tr><tr><td>Health Threshold</td><td class="mono">85.0%</td><td><span class="badge badge-resolved">Active</span></td></tr><tr><td>Telemetry Port</td><td class="mono">5000</td><td><span class="badge badge-resolved">Listening</span></td></tr></tbody></table></div>
+{% endblock %}

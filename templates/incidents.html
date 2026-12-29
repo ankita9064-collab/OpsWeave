@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}OpsWeave AI | Incident Intelligence{% endblock %}
+{% block content %}
+<div class="top-header"><div><h1 class="page-title">Incident Intelligence</h1><p class="page-subtitle">Full incident feed &amp; automated triage across {{ summary.total_incidents }} events</p></div><div class="live-pill"><span class="status-dot"></span><span>{{ summary.open_incidents }} Open</span></div></div>
+<div class="card"><div class="section-title">All Tracked Incidents</div><table class="data-table"><thead><tr><th>ID</th><th>Timestamp</th><th>Service</th><th>Category</th><th>Severity</th><th>Status</th><th>MTTR</th><th>Description</th></tr></thead><tbody>{% for inc in incidents %}<tr><td class="mono">{{ inc.incident_id }}</td><td class="mono">{{ inc.timestamp }}</td><td>{{ inc.service }}</td><td>{{ inc.category }}</td><td><span class="badge badge-{{ inc.severity|lower }}">{{ inc.severity }}</span></td><td><span class="badge badge-{{ inc.status|lower }}">{{ inc.status }}</span></td><td class="mono">{{ inc.resolution_min }}m</td><td>{{ inc.description }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

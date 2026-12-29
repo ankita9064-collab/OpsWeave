@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}OpsWeave AI | Explainable AI{% endblock %}
+{% block content %}
+<div class="top-header"><div><h1 class="page-title">Explainable AI (XAI)</h1><p class="page-subtitle">Feature attribution &amp; root-cause reasoning for automated triage</p></div><div class="live-pill"><span class="status-dot"></span><span>Model Confidence 94.2%</span></div></div>
+<div class="card"><div class="section-title">Top Root-Cause Signals</div><div class="bar-row"><div class="bar-label"><span>CPU &amp; Memory Saturation</span><span class="mono">0.42</span></div><div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div></div><div class="bar-row"><div class="bar-label"><span>Database Lock Contention</span><span class="mono">0.31</span></div><div class="bar-track"><div class="bar-fill" style="width:62%;"></div></div></div><div class="bar-row"><div class="bar-label"><span>Network Latency Spike</span><span class="mono">0.18</span></div><div class="bar-track"><div class="bar-fill" style="width:36%;"></div></div></div><div class="bar-row"><div class="bar-label"><span>Auth Token Expiry</span><span class="mono">0.09</span></div><div class="bar-track"><div class="bar-fill" style="width:18%;"></div></div></div></div>
+{% endblock %}

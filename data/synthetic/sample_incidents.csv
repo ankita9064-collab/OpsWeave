@@ -1,0 +1,8 @@
+incident_id,timestamp,service,category,severity,status,resolution_min,description
+INC-101,2026-12-28 22:05,Database,Application Errors,High,Open,45,Database latency detected on primary read replica
+INC-102,2026-12-28 20:47,Auth Service,Login Failures,Medium,Open,22,Increased login failures and token timeout spikes
+INC-103,2026-12-28 19:32,API Gateway,Network Issues,Low,Resolved,12,Network issue fixed after load balancer reset
+INC-104,2026-12-28 16:15,Web App,Application Errors,High,Open,35,502 Bad Gateway errors reported by EU users
+INC-105,2026-12-27 14:20,Storage,Others,Low,Resolved,15,Automated backup job exceeded soft time threshold
+INC-106,2026-12-26 11:10,CDN,Network Issues,Medium,Resolved,18,Cache miss rate spiked across APAC edge nodes
+INC-107,2026-12-25 09:40,Database,Application Errors,Medium,Resolved,28,Connection pool saturation during batch job

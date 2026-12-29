@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}OpsWeave AI | Reports{% endblock %}
+{% block content %}
+<div class="top-header"><div><h1 class="page-title">Executive Reports</h1><p class="page-subtitle">SLA compliance, MTTR trends &amp; operational summaries</p></div><div class="live-pill"><span class="status-dot"></span><span>{{ summary.total_incidents }} Audited</span></div></div>
+<div class="kpi-grid"><div class="kpi-card"><div class="kpi-header"><span class="kpi-label">Total Incidents</span></div><div class="kpi-value" style="color:var(--neon-cyan);">{{ summary.total_incidents }}</div></div><div class="kpi-card"><div class="kpi-header"><span class="kpi-label">Mean Time to Resolve</span></div><div class="kpi-value" style="color:var(--neon-green);">{{ summary.avg_resolution_min }}m</div></div><div class="kpi-card"><div class="kpi-header"><span class="kpi-label">System Health</span></div><div class="kpi-value" style="color:var(--neon-purple);">{{ summary.system_health }}%</div></div></div>
+<div class="card"><div class="section-title">Category Summary</div><table class="data-table"><thead><tr><th>Category</th><th>Count</th><th>Share</th></tr></thead><tbody>{% for cat, count in summary.category_counts.items() %}<tr><td>{{ cat }}</td><td class="mono">{{ count }}</td><td class="mono">{{ (count / (summary.total_incidents or 1) * 100)|round(1) }}%</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

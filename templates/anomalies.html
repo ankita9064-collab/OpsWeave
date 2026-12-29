@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}OpsWeave AI | Anomaly Detection{% endblock %}
+{% block content %}
+<div class="top-header"><div><h1 class="page-title">Anomaly Detection</h1><p class="page-subtitle">Real-time statistical &amp; behavioral drift across services</p></div><div class="live-pill"><span class="status-dot"></span><span>Active Monitoring</span></div></div>
+<div class="kpi-grid"><div class="kpi-card"><div class="kpi-header"><span class="kpi-label">System Health</span></div><div class="kpi-value" style="color:var(--neon-green);">{{ summary.system_health }}%</div></div><div class="kpi-card"><div class="kpi-header"><span class="kpi-label">Detected Anomalies</span></div><div class="kpi-value" style="color:var(--neon-amber);">{{ summary.total_incidents }}</div></div></div>
+<div class="card"><div class="section-title">Category Anomaly Distribution</div>{% for cat, count in summary.category_counts.items() %}<div class="bar-row"><div class="bar-label"><span>{{ cat }}</span><span class="mono">{{ count }} events</span></div><div class="bar-track"><div class="bar-fill" style="width:{{ (count / (summary.total_incidents or 1) * 100)|round|int }}%;"></div></div></div>{% endfor %}</div>
+{% endblock %}
