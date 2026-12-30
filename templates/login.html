@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign In | OpsWeave AI{% endblock %}
+{% block content %}
+<div style="max-width:440px;margin:48px auto;padding:28px;background:var(--bg-card);border:1px solid var(--border-glow);border-radius:16px;box-shadow:0 0 28px rgba(0,242,254,0.12);">
+<h2 style="margin:0 0 6px;color:var(--neon-cyan);font-size:24px;">Sign In to OpsWeave AI</h2>
+<p style="margin:0 0 20px;color:var(--text-secondary);font-size:14px;">Access your Neon Operations workspace</p>
+{% if error %}<div style="margin-bottom:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--neon-rose);background:rgba(255,77,109,0.12);color:var(--neon-rose);font-size:13px;">{{ error }}</div>{% endif %}
+{% if message %}<div style="margin-bottom:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--neon-green);background:rgba(0,255,157,0.1);color:var(--neon-green);font-size:13px;">{{ message }}</div>{% endif %}
+<form method="POST" action="{{ url_for("login") }}">
+<div style="margin-bottom:14px;"><label style="display:block;margin-bottom:6px;font-size:13px;color:var(--text-secondary);">Email</label><input type="email" name="email" required placeholder="you@opsweave.ai" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-secondary);color:var(--text-primary);font-size:14px;"></div>
+<div style="margin-bottom:20px;"><label style="display:block;margin-bottom:6px;font-size:13px;color:var(--text-secondary);">Password</label><input type="password" name="password" required placeholder="••••••••" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-secondary);color:var(--text-primary);font-size:14px;"></div>
+<button type="submit" style="width:100%;padding:11px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-blue));color:#050814;font-weight:700;font-size:14px;cursor:pointer;">Sign In</button>
+</form>
+<p style="margin:18px 0 0;text-align:center;font-size:13px;color:var(--text-secondary);">Don&apos;t have an account? <a href="{{ url_for("signup") }}" style="color:var(--neon-cyan);text-decoration:none;font-weight:600;">Sign Up</a></p>
+</div>
+{% endblock %}
